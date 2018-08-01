@@ -44,3 +44,7 @@ COMMIT
 COMMIT
 # Completed on Tue Oct 31 10:36:24 2017
 ```
+Включить правила:
+```bash
+iptables-restore < /etc/iptables/rules.v4
+```
