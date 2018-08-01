@@ -3,7 +3,7 @@
 Для комфортной работы ставим утилиты
 ```bash
 apt-get update
-apt-get install net-tools aptitude
+apt-get install net-tools aptitude sudo
 dpkg-reconfigure locales
 shutdown -r now
 ```
