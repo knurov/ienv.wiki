@@ -40,7 +40,7 @@ COMMIT
 # postgres
 #-A PREROUTING -i vmbr0 -p tcp -m tcp --dport 5432 -j DNAT --to-destination 10.0.10.221:5432
 
--A POSTROUTING -s 10.0.0.0/24 -o vmbr0 -j MASQUERADE
+-A POSTROUTING -s 10.0.0.0/24 -o vmbr1 -j MASQUERADE
 COMMIT
 # Completed on Tue Oct 31 10:36:24 2017
 ```
