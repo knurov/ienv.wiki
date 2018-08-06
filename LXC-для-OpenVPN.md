@@ -1,3 +1,4 @@
+## Настройка на PVE для работы tap интерфейса
 ```bash
 nano /etc/pve/lxc/103.conf
 ```
@@ -16,4 +17,22 @@ startup: order=1
 swap: 0
 lxc.cgroup.devices.allow: c 10:200 rwm
 lxc.mount.entry: /dev/net/tun dev/net/tun none bind,create=file 0 0
+```
+## Пакетный режим pkitool
+Нужно пробросить CN
+```bash
+-subj "/C=$KEY_COUNTRY/ST=$KEY_PROVINCE/L=$KEY_CITY/O=$KEY_ORG/OU=$KEY_OU/CN=$KEY_CN/name=$KEY_NAME/emailAddress=$KEY_EMAIL" 
+```
+Было (вроде так)
+```bash
+       # Build cert/key
+        ( [ $DO_REQ -eq 0 ] || $OPENSSL req $BATCH $NODES_REQ -new -newkey rsa:$KEY_SIZE \
+                -keyout "$FN.key" -out "$FN.csr" $REQ_EXT -config "$KEY_CONFIG" $PKCS11_ARGS  )
+```
+
+Стало
+```bash
+       # Build cert/key
+        ( [ $DO_REQ -eq 0 ] || $OPENSSL req $BATCH $NODES_REQ -new -newkey rsa:$KEY_SIZE \
+                -keyout "$FN.key" -out "$FN.csr" $REQ_EXT -config "$KEY_CONFIG" $PKCS11_ARGS -subj "/C=$KEY_COUNTRY/ST=$KEY_PROVINCE/L=$KEY_CITY/O=$KEY_ORG/OU=$KEY_OU/CN=$KEY_CN/name=$KEY_NAME/emailAddress=$KEY_EMAIL" )
 ```
