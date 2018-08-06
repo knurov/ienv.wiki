@@ -1,5 +1,5 @@
 ```bash
-nano /etc/pve/lxc/108.conf
+nano /etc/pve/lxc/103.conf
 ```
 ```bash
 arch: amd64
