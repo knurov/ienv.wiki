@@ -64,3 +64,5 @@ net.ipv4.ip_forward=1
 ```bash
 sysctl net.ipv4.ip_forward=1
 ```
+## Обратный тунель
+sudo ssh -g -N -L127.0.0.1:80:192.168.31.1:80 <name>@94.141.168.31
